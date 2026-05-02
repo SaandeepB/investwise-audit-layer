@@ -11,6 +11,7 @@ from .models.portfolio import (
 from .agents.graph import run_analysis
 from .mock_data import DEMO_PORTFOLIOS, DEMO_PROFILES
 from .engine.scoring import RISK_PROFILE_TARGETS
+from .routes.audit import router as audit_router
 
 app = FastAPI(title="InvestWise API", version="1.0.0")
 
@@ -21,6 +22,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(audit_router)
 
 
 @app.get("/health")

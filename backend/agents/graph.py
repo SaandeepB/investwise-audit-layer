@@ -250,20 +250,21 @@ def validator_node(state: InvestmentState) -> dict:
 def build_graph() -> StateGraph:
     g = StateGraph(InvestmentState)
 
-    g.add_node("profile", profile_node)
-    g.add_node("portfolio", portfolio_node)
-    g.add_node("scenario", scenario_node)
-    g.add_node("rebalance", rebalance_node)
-    g.add_node("explanation", explanation_node)
-    g.add_node("validator", validator_node)
+    # LangGraph reserves state keys; keep node ids distinct from state fields.
+    g.add_node("profile_agent", profile_node)
+    g.add_node("portfolio_agent", portfolio_node)
+    g.add_node("scenario_agent", scenario_node)
+    g.add_node("rebalance_agent", rebalance_node)
+    g.add_node("explanation_agent", explanation_node)
+    g.add_node("validator_agent", validator_node)
 
-    g.set_entry_point("profile")
-    g.add_edge("profile", "portfolio")
-    g.add_edge("portfolio", "scenario")
-    g.add_edge("scenario", "rebalance")
-    g.add_edge("rebalance", "explanation")
-    g.add_edge("explanation", "validator")
-    g.add_edge("validator", END)
+    g.set_entry_point("profile_agent")
+    g.add_edge("profile_agent", "portfolio_agent")
+    g.add_edge("portfolio_agent", "scenario_agent")
+    g.add_edge("scenario_agent", "rebalance_agent")
+    g.add_edge("rebalance_agent", "explanation_agent")
+    g.add_edge("explanation_agent", "validator_agent")
+    g.add_edge("validator_agent", END)
 
     return g.compile()
 

@@ -26,9 +26,10 @@ Multi-agent LangGraph backend + Next.js dashboard.
 
 ### Backend
 ```bash
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload
+# from repo root
+python -m venv backend/.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
 # API docs: http://localhost:8000/docs
 ```
 
@@ -62,3 +63,40 @@ npm run dev
 4. **Rebalance Agent** — rule-based recommendation with tax awareness
 5. **Explanation Agent** — plain-English output (uses Claude if API key present)
 6. **Validator** — checks completeness and consistency
+
+## Internal Audit / Guardrail Layer
+
+The audit layer verifies that portfolio recommendations are suitable, transparent, scenario-aware, market-context logged, disclosure-complete, evidence-backed, and reviewable by an Internal Audit team. It is implemented as a sidecar guardrail layer and does not change portfolio, rebalancing, scenario, risk scoring, market data, or recommendation logic.
+
+### Audit Endpoints
+
+- `POST /audit/evaluate` evaluates a recommendation audit payload.
+- `GET /audit/demo-results` returns evaluated demo cases.
+- `GET /audit/demo-logs` returns reviewable audit logs for the demo cases.
+
+The audit payload contract is documented in `docs/audit_payload_contract.md`.
+
+### Local Commands
+
+From the repo root:
+
+```bash
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the audit dashboard at `http://localhost:3000/audit`.
+
+Run the lightweight audit smoke test from the repo root:
+
+```bash
+backend\.venv\Scripts\python.exe backend\scripts\smoke_test_audit.py
+```
